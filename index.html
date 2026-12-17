@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>История Беларуси, 6 класс — § 13</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #3b2d22 0%, #1a1410 100%);
+      color: #f5ebd6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .quiz-card {
+      background: #281f18;
+      border: 2px solid #d4a338;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 520px;
+      padding: 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212, 163, 56, 0.15);
+      color: #e8b948;
+      border: 1px solid #d4a338;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 21px;
+      color: #fff3d6;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #bba88e;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #17120e;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c78d24, #f0c456);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      line-height: 1.45;
+      color: #ffffff;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      background: #382c23;
+      color: #f5ebd6;
+      border: 1px solid #634e3e;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s, border-color 0.2s;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #47382d;
+      border-color: #e8b948;
+    }
+
+    .option-btn.correct {
+      background: #235c35;
+      border-color: #4cd97b;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: #7a2222;
+      border-color: #ff5c5c;
+      color: #ffffff;
+    }
+
+    .explanation {
+      margin-top: 16px;
+      padding: 13px;
+      background: #1c1611;
+      border-left: 4px solid #e8b948;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #e0d3bc;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .next-btn, .restart-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, #d49b2a, #f2c65a);
+      color: #1a1410;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 15px rgba(212, 163, 56, 0.3);
+    }
+
+    .result-box {
+      text-align: center;
+      display: none;
+      padding: 10px 0;
+    }
+
+    .result-box h2 {
+      font-size: 25px;
+      color: #f0c456;
+      margin-bottom: 12px;
+    }
+
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 4px solid #e8b948;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: bold;
+      color: #fff;
+      margin: 15px auto;
+      background: #1c1611;
+    }
+
+    .result-comment {
+      font-size: 16px;
+      color: #d6c7b2;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .restart-btn {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+<div class="quiz-card">
+  <div id="quiz-screen">
+    <div class="header">
+      <div class="badge">История Беларуси • 6 класс</div>
+      <h1>§ 13. Хозяйственное развитие и возникновение городов</h1>
+      <div class="progress-info">
+        <span id="question-counter">Вопрос 1 из 8</span>
+        <span id="score-live">Баллы: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="question-text" id="question">Загрузка...</div>
+    <div class="options" id="options"></div>
+    <div class="explanation" id="explanation"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Дальше ➔</button>
+  </div>
+
+  <div class="result-box" id="result-screen">
+    <div class="badge">Итоги урока</div>
+    <h2>Викторина пройдена!</h2>
+    <div class="score-circle" id="score-circle">0/8</div>
+    <p class="result-comment" id="result-comment"></p>
+    <button class="restart-btn" onclick="restartQuiz()">Пройти ещё раз 🔄</button>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      question: "Как у восточных славян называлась соседская община, владевшая общей землёй для пахоты и выпаса скота?",
+      options: [
+        "Вече",
+        "Вервь",
+        "Дружина",
+        "Слобода"
+      ],
+      correct: 1,
+      explanation: "Соседская община у восточных славян называлась «вервь». Люди объединялись в неё, чтобы вместе расчищать лес и обрабатывать землю."
+    },
+    {
+      question: "Какая система земледелия окончательно вытеснила подсечно-огневое земледелие на белорусских землях в XIII веке?",
+      options: [
+        "Поливное земледелие",
+        "Пашенное земледелие (двуполье и трёхполье)",
+        "Переложное земледелие",
+        "Террасное земледелие"
+      ],
+      correct: 1,
+      explanation: "В XIII веке пашенное земледелие в форме двуполья и трёхполья (яровые, озимые и поле под паром) вытеснило подсечно-огневое."
+    },
+    {
+      question: "Как назывался объезд князем с дружиной подвластных земель для сбора дани с населения?",
+      options: [
+        "Полюдье",
+        "Оброк",
+        "Мыто",
+        "Барщина"
+      ],
+      correct: 0,
+      explanation: "Полюдье — это ежегодный объезд князем и дружиной подвластных племён в осенне-зимний период для сбора дани."
+    },
+    {
+      question: "Что такое «погосты», появившиеся на белорусских землях с середины X века?",
+      options: [
+        "Укреплённые замки рыцарей",
+        "Торговые площади в крупных городах",
+        "Особые пункты, куда население само свозило дань",
+        "Ремесленные мастерские кузнецов"
+      ],
+      correct: 2,
+      explanation: "Когда территория княжеств выросла, объезжать все земли стало трудно, поэтому ввели погосты — специальные места для сбора и хранения дани."
+    },
+    {
+      question: "Какой вид хозяйства господствовал на белорусских землях в IX–XIII веках?",
+      options: [
+        "Рыночное хозяйство",
+        "Натуральное хозяйство",
+        "Товарно-денежное хозяйство",
+        "Плановое хозяйство"
+      ],
+      correct: 1,
+      explanation: "При натуральном хозяйстве всё необходимое для жизни (еда, одежда, орудия труда) производилось внутри самого хозяйства для собственного потребления, а не на продажу."
+    },
+    {
+      question: "Какой торговый путь способствовал возникновению Полоцка и Витебска?",
+      options: [
+        "Великий шёлковый путь",
+        "Путь «из варяг в греки»",
+        "Янтарный путь",
+        "Волжский торговый путь"
+      ],
+      correct: 1,
+      explanation: "Полоцк и Витебск возникли торгово-ремесленным путём на знаменитом водном пути «из варяг в греки»."
+    },
+    {
+      question: "Как называлась торговая пошлина, которую брали с купцов за провоз товаров?",
+      options: [
+        "Десятина",
+        "Вира",
+        "Мыто",
+        "Урок"
+      ],
+      correct: 2,
+      explanation: "Мыто — древняя пошлина за провоз товаров через заставы, мосты или при торговле на городских рынках."
+    },
+    {
+      question: "Какие два основных пути возникновения городов на белорусских землях выделяют историки?",
+      options: [
+        "Торгово-ремесленный и общинно-феодальный",
+        "Военный и монастырский",
+        "Княжеский и крестьянский",
+        "Речной и лесной"
+      ],
+      correct: 0,
+      explanation: "Города вырастали либо из торгово-ремесленных поселений на речных путях, либо из укреплённых общинных центров и княжеских крепостей (общинно-феодальный путь)."
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+
+  const questionEl = document.getElementById("question");
+  const optionsEl = document.getElementById("options");
+  const explanationEl = document.getElementById("explanation");
+  const nextBtn = document.getElementById("next-btn");
+  const counterEl = document.getElementById("question-counter");
+  const scoreLiveEl = document.getElementById("score-live");
+  const progressEl = document.getElementById("progress-fill");
+
+  function loadQuestion() {
+    const q = questions[currentQuestion];
+    counterEl.textContent = `Вопрос ${currentQuestion + 1} из ${questions.length}`;
+    scoreLiveEl.textContent = `Баллы: ${score}`;
+    progressEl.style.width = `${(currentQuestion / questions.length) * 100}%`;
+    questionEl.textContent = q.question;
+    optionsEl.innerHTML = "";
+    explanationEl.style.display = "none";
+    nextBtn.style.display = "none";
+
+    q.options.forEach((opt, index) => {
+      const btn = document.createElement("button");
+      btn.classList.add("option-btn");
+      btn.textContent = opt;
+      btn.onclick = () => checkAnswer(index, btn);
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selectedIndex, btn) {
+    const q = questions[currentQuestion];
+    const allBtns = optionsEl.querySelectorAll(".option-btn");
+    allBtns.forEach(b => b.disabled = true);
+
